@@ -62,6 +62,8 @@ These flags modify the behavior of other commands:
 |------|--------|
 | `-m` / `--machine` | Target machine-specific config instead of shared base |
 | `--yes` | Skip per-step confirmations during bootstrap |
+| `--update` | Auto-update synx to the latest repository commit |
+| `-v` / `--version` | Display the dynamically generated version number |
 
 ### Machine flag examples
 
