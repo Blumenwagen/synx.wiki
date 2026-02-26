@@ -37,6 +37,8 @@ Synx handles symlinks, per-machine configs, exclude patterns, and auto-reloads H
 ## Documentation
 
 - **[[Commands]]** — Full command reference
+- **[[Packages]]** — Track installed packages (pacman + AUR)
+- **[[Services]]** — Track enabled systemd services
 - **[[Profiles]]** — Named config presets for quick switching
 - **[[Hooks]]** — Custom scripts that run during sync/restore
 - **[[Multi-Machine]]** — Per-hostname targets and excludes
@@ -51,6 +53,10 @@ Synx handles symlinks, per-machine configs, exclude patterns, and auto-reloads H
 | `~/.config/synx/synx.conf.<hostname>` | Tracked dotfiles (machine override) |
 | `~/.config/synx/exclude.conf` | Exclude patterns (base) |
 | `~/.config/synx/exclude.conf.<hostname>` | Exclude patterns (machine-specific) |
+| `~/.config/synx/packages.native` | Saved native package list |
+| `~/.config/synx/packages.foreign` | Saved AUR package list |
+| `~/.config/synx/services.system` | Saved system services list |
+| `~/.config/synx/services.user` | Saved user services list |
 | `~/.config/synx/bootstrap.conf` | Bootstrap config |
 | `~/.config/synx/profiles/` | Profile overlay files |
 | `~/.config/synx/hooks/` | Hook scripts |

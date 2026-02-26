@@ -4,6 +4,10 @@
 
 **[[Commands]]**
 
+**[[Packages]]**
+
+**[[Services]]**
+
 **[[Profiles]]**
 
 **[[Hooks]]**

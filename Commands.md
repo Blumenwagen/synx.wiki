@@ -68,3 +68,18 @@ synx --add waybar -m          # Track waybar on this machine only
 synx --exclude "hypr/monitors.conf" -m   # Exclude on this machine
 synx --remove kitty -m        # Remove from this machine's targets
 ```
+
+## Packages & Services
+
+| Command | Description |
+|---------|-------------|
+| `synx pkg sync` | Snapshot installed packages (pacman + AUR) — see [[Packages]] |
+| `synx pkg status` | Show packages added/removed since last snapshot |
+| `synx pkg restore` | Install missing packages from saved list |
+| `synx pkg list` | Display saved package list |
+| `synx svc sync` | Snapshot enabled systemd services — see [[Services]] |
+| `synx svc status` | Show services added/removed since last snapshot |
+| `synx svc restore` | Enable missing services from saved list |
+| `synx svc list` | Display saved service list |
+
+> **Note:** `synx pkg` requires pacman (Arch-based). `synx svc` requires systemctl (systemd-based). Other synx commands work on any system.

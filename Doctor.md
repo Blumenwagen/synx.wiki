@@ -22,6 +22,8 @@ synx --doctor
 | 10 | **Config permissions** | Warning | Are `synx.conf` and `exclude.conf` readable/writable? |
 | 11 | **Hooks directory** | Info | If hooks dir exists, shows hook count |
 | 12 | **Profiles** | Info | If profiles exist, shows count and active profile |
+| 13 | **Package state** | Warning | Is there a saved package list? Shows native and AUR counts |
+| 14 | **Service state** | Warning | Is there a saved service list? Shows system and user counts |
 
 ## Example Output
 
@@ -35,14 +37,14 @@ synx --doctor
   ✓ Git repository OK
   ✓ Remote configured (git@github.com:Blumenwagen/dotfiles.git)
   ✓ No unpushed commits
-  ✓ 5 targets tracked
+  ✓ 6 targets tracked
   ✓ No broken symlinks
-  ℹ Found 1 config(s) you might want to back up:
-    → fish  →  synx --add fish
   ✓ Machine: arch (using machine-specific targets)
+  ✓ Package state: 275 native, 16 foreign (AUR)
+  ✓ Service state: 34 system, 7 user
 
 ─────────────────────────────────────
-6 passed  │  1 warnings  │  0 errors
+8 passed  │  0 warnings  │  0 errors
 ─────────────────────────────────────
 ```
 
