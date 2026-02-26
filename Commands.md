@@ -30,9 +30,11 @@ synx -r -n       # Preview restore
 |---------|-------------|
 | `synx --add <name>` | Start tracking a `~/.config/<name>` directory |
 | `synx --remove <name>` | Stop tracking a directory |
+| `synx --clean` | Interactively discover and completely remove orphaned dotfiles from the repository |
 | `synx --exclude <path>` | Exclude a file pattern from syncing (and remove matching files from repo) |
-| `synx --list` | List all tracked dotfiles and available untracked ones |
-| `synx --rollback <n>` | Reset the dotfiles repo by n commits, force push, and restore |
+| `synx --list` | Launch interactive dashboard to view tracked dotfiles and instantly add new ones |
+| `synx --rollback` | Launch interactive TUI showing commit diffs to select a rollback point |
+| `synx --rollback <n>` | Headless mode: Reset the dotfiles repo by n commits, force push, and restore |
 
 ## Profiles
 
