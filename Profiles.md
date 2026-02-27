@@ -105,3 +105,18 @@ Now, when you edit `kitty` on either machine and run `synx`, it updates the base
 ### Hooks
 
 You can run specific scripts when applying a profile using [Hooks](Hooks.md). Create `pre-profile` and/or `post-profile` executable scripts in your `~/.config/synx/hooks` directory. The target profile name is passed as the first argument (`$1`), allowing you to conditionally run commands like enabling/disabling Hyprland plugins based on the profile.
+
+**Example `~/.config/synx/hooks/post-profile`**:
+
+```bash
+#!/bin/bash
+TARGET_PROFILE=$1
+
+if [ "$TARGET_PROFILE" == "gaming" ]; then
+    echo "Enabling gaming plugins..."
+    # hyprpm enable my-gaming-plugin
+elif [ "$TARGET_PROFILE" == "work" ]; then
+    echo "Disabling gaming plugins..."
+    # hyprpm disable my-gaming-plugin
+fi
+```
