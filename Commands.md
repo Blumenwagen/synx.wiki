@@ -65,13 +65,7 @@ These flags modify the behavior of other commands:
 | `--update` | Auto-update synx to the latest repository commit |
 | `-v` / `--version` | Display the dynamically generated version number |
 
-### Machine flag examples
 
-```bash
-synx --add waybar -m          # Track waybar on this machine only
-synx --exclude "hypr/monitors.conf" -m   # Exclude on this machine
-synx --remove kitty -m        # Remove from this machine's targets
-```
 
 ## Packages & Services
 

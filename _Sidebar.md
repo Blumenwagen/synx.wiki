@@ -12,8 +12,6 @@
 
 **[[Hooks]]**
 
-**[[Multi-Machine]]**
-
 **[[Bootstrap]]**
 
 **[[Doctor]]**

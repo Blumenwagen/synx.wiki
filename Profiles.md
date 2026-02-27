@@ -1,49 +1,48 @@
 # Profiles
 
-Profiles are named presets that overlay config files into `~/.config`. Use them to quickly switch between different setups — like smooth vs snappy animations, or desktop vs laptop monitor layouts.
+Profiles are independent sets of dotfiles. They act as "smart overrides" over your base configuration. This makes them perfect for handling multi-machine setups (like a PC vs a Laptop) or switching between different theming presets (like smooth vs snappy animations).
 
 ## How It Works
 
-A profile is a directory under `~/.config/synx/profiles/<name>/` containing files that get copied into `~/.config` when applied, preserving directory structure.
+A profile is a directory under `~/dotfiles/profiles/<name>/` within your dotfiles repository. It holds configuration files that you explicitly want to override when that profile is active.
 
-```
-~/.config/synx/profiles/
-├── smooth/
-│   └── hypr/
-│       └── animations.conf       ← smooth animation settings
-├── snappy/
-│   └── hypr/
-│       └── animations.conf       ← fast, minimal animations
-└── desktop/
-    └── hypr/
-        └── monitors.conf         ← desktop monitor layout
-```
+When a profile is active, `synx` combines your tracked configs:
+1. **Profile Overrides**: If the active profile tracks a target (e.g., `hypr`), `synx` syncs and restores that target from `~/dotfiles/profiles/<name>/hypr`.
+2. **Base Fallback**: If a target is tracked in the base config but *not* explicitly in the profile (e.g., `kitty`), `synx` falls back to syncing/restoring from the base `~/dotfiles/kitty`.
 
-When you run `synx --profile smooth`, the file at `profiles/smooth/hypr/animations.conf` gets copied to `~/.config/hypr/animations.conf`.
+This means you don't have to duplicate shared configs across all your machines/profiles!
 
 ## Usage
 
 ### Create a profile
 
 ```bash
-synx --profile-create smooth
+synx --profile-create lap
 ```
 
-This creates `~/.config/synx/profiles/smooth/`. Then add your overlay files:
-
-```bash
-mkdir -p ~/.config/synx/profiles/smooth/hypr
-cp ~/.config/hypr/animations.conf ~/.config/synx/profiles/smooth/hypr/
-# Edit the copy to your liking
-```
+This registers a new profile. You can now switch to it.
 
 ### Apply a profile
 
 ```bash
-synx --profile smooth
+synx --profile lap
 ```
 
-This copies all files from the profile into `~/.config`, then auto-reloads Hyprland if any `hypr/` files were changed.
+When you apply a profile, `synx` will automatically:
+1. **Sync** your current state to back it up.
+2. Switch the active profile marker.
+3. **Restore** the new profile's state into your `~/.config`.
+4. Auto-reload Hyprland if `hypr/` configs were altered.
+
+### Add explicit overrides
+
+Once a profile is active, tracking new dotfiles will prompt you to add them as overrides specifically for that profile:
+
+```bash
+synx --add hypr
+```
+
+`synx` will ask: `Add 'hypr' as an explicit override for this profile? [Y/n]`. Proceeding will track `hypr` uniquely for this profile.
 
 ### List profiles
 
@@ -51,74 +50,54 @@ This copies all files from the profile into `~/.config`, then auto-reloads Hyprl
 synx --profile-list
 ```
 
-Shows all profiles with file counts and marks the active one:
+Shows all profiles along with how many explicit targets they each track.
 
 ```
-● smooth (2 file(s), active)
-○ snappy (1 file(s))
-○ desktop (3 file(s))
+  ○ pc (2 target(s))
+  ● lap (1 target(s), active)
 ```
 
 ### Delete a profile
 
 ```bash
-synx --profile-delete smooth
+synx --profile-delete lap
 ```
 
-## Example: Animation Switching
+Completely removes the profile directory and detaches it if it was active.
 
-Set up two profiles for different Hyprland animation styles:
+## Example: Multi-Machine Setup
+
+You have a beefy PC (`pc`) and a battery-conscious laptop (`lap`). They share 90% of dotfiles like `kitty`, `fish`, and `nvim`, but need different `hypr` (monitors/animations) and `waybar` (battery modules) configs.
 
 **1. Create the profiles:**
 
 ```bash
-synx --profile-create smooth
-synx --profile-create snappy
+synx --profile-create pc
+synx --profile-create lap
 ```
 
-**2. Add smooth animations:**
+**2. On the PC:**
 
 ```bash
-mkdir -p ~/.config/synx/profiles/smooth/hypr
-cat > ~/.config/synx/profiles/smooth/hypr/animations.conf << 'EOF'
-animations {
-    enabled = true
-    bezier = myBezier, 0.05, 0.9, 0.1, 1.05
-    animation = windows, 1, 7, myBezier
-    animation = windowsOut, 1, 7, default, popin 80%
-    animation = fade, 1, 7, default
-    animation = workspaces, 1, 6, default
-}
-EOF
+synx --profile pc
+synx --add hypr # Say Yes to add as override
+synx --add waybar # Say Yes to add as override
+synx
 ```
 
-**3. Add snappy animations:**
+**3. On the Laptop:**
 
 ```bash
-mkdir -p ~/.config/synx/profiles/snappy/hypr
-cat > ~/.config/synx/profiles/snappy/hypr/animations.conf << 'EOF'
-animations {
-    enabled = true
-    bezier = quick, 0.15, 0, 0.1, 1
-    animation = windows, 1, 2, quick
-    animation = windowsOut, 1, 2, quick, popin 80%
-    animation = fade, 1, 2, quick
-    animation = workspaces, 1, 2, quick
-}
-EOF
+synx -r # Download the repo first
+synx --profile lap
+synx --add hypr # Edit local hypr config, then say Yes to add as override
+synx --add waybar # Edit local waybar, then say Yes
+synx
 ```
 
-**4. Switch between them:**
-
-```bash
-synx --profile smooth    # Buttery smooth
-synx --profile snappy    # Instant snaps
-```
-
-Hyprland reloads automatically after applying.
+Now, when you edit `kitty` on either machine and run `synx`, it updates the base `~/dotfiles/kitty` for both. But editing `waybar` only modifies the override for the currently active profile!
 
 ## Notes
 
-- Profiles only overlay files — they don't remove files that aren't in the profile
-- The active profile is tracked in `~/.config/synx/active_profile`
-- Profile files can be any config, not just Hyprland — waybar themes, kitty colors, etc.
+- The active profile is tracked via a marker file in `~/.config/synx/active_profile`.
+- To see *what* the active profile is currently overriding, you can run `synx --list`. Profile-specific overrides will be clearly annotated.

@@ -32,16 +32,15 @@ synx --doctor              # Run health checks
 2. **Commits** and **pushes** them to your git remote
 3. On restore, **pulls** and copies them back
 
-Synx handles symlinks, per-machine configs, exclude patterns, and auto-reloads Hyprland when restoring hypr configs.
+Synx handles symlinks, profiles, exclude patterns, and auto-reloads Hyprland when restoring hypr configs.
 
 ## Documentation
 
 - **[[Commands]]** — Full command reference
 - **[[Packages]]** — Track installed packages (pacman + AUR)
 - **[[Services]]** — Track enabled systemd services
-- **[[Profiles]]** — Named config presets for quick switching
+- **[[Profiles]]** — Named config presets for quick switching and multi-machine tracking
 - **[[Hooks]]** — Custom scripts that run during sync/restore
-- **[[Multi-Machine]]** — Per-hostname targets and excludes
 - **[[Bootstrap]]** — Provision a new machine from a declarative config
 - **[[Doctor]]** — Health checks and diagnostics
 
@@ -50,9 +49,7 @@ Synx handles symlinks, per-machine configs, exclude patterns, and auto-reloads H
 | File | Purpose |
 |------|---------|
 | `~/.config/synx/synx.conf` | Tracked dotfiles (base) |
-| `~/.config/synx/synx.conf.<hostname>` | Tracked dotfiles (machine override) |
-| `~/.config/synx/exclude.conf` | Exclude patterns (base) |
-| `~/.config/synx/exclude.conf.<hostname>` | Exclude patterns (machine-specific) |
+| `~/.config/synx/exclude.conf` | Exclude patterns |
 | `~/.config/synx/packages.native` | Saved native package list |
 | `~/.config/synx/packages.foreign` | Saved AUR package list |
 | `~/.config/synx/services.system` | Saved system services list |

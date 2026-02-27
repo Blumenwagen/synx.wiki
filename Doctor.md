@@ -18,7 +18,7 @@ synx --doctor
 | 6 | **Broken symlinks** | Error | Tracked targets that are dead symlinks |
 | 7 | **Suggested configs** | Info | Popular config dirs on your system that you're not tracking yet, with `synx --add` commands |
 | 8 | **Orphaned excludes** | Warning | Exclude patterns that don't match anything |
-| 9 | **Machine config** | Info | Hostname detection, whether using machine-specific targets/excludes |
+| 9 | **Machine config** | Info | Hostname detection |
 | 10 | **Config permissions** | Warning | Are `synx.conf` and `exclude.conf` readable/writable? |
 | 11 | **Hooks directory** | Info | If hooks dir exists, shows hook count |
 | 12 | **Profiles** | Info | If profiles exist, shows count and active profile |
@@ -39,7 +39,7 @@ synx --doctor
   ✓ No unpushed commits
   ✓ 6 targets tracked
   ✓ No broken symlinks
-  ✓ Machine: arch (using machine-specific targets)
+  ✓ Machine: arch
   ✓ Package state: 275 native, 16 foreign (AUR)
   ✓ Service state: 34 system, 7 user
 
