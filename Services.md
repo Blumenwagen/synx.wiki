@@ -63,4 +63,4 @@ synx svc restore               # Enable all missing services
 
 - **[[Doctor]]** checks whether a saved service state exists
 - Service lists are backed up during `synx` and restored during `synx -r`
-- Works alongside [[Profiles]] — each profile can have its own service set
+- Works alongside [[Profiles]] — each profile can have its own service set. To track services specifically for a profile, run `synx --add services.system` and/or `synx --add services.user` while the profile is active.

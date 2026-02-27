@@ -64,4 +64,4 @@ synx pkg restore               # Install all missing packages
 
 - **[[Doctor]]** checks whether a saved package state exists
 - Package lists are backed up during `synx` and restored during `synx -r`
-- Works alongside [[Profiles]] — each profile can have its own package set
+- Works alongside [[Profiles]] — each profile can have its own package set. To track packages specifically for a profile, run `synx --add packages.native` and/or `synx --add packages.foreign` while the profile is active.
