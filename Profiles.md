@@ -101,3 +101,7 @@ Now, when you edit `kitty` on either machine and run `synx`, it updates the base
 
 - The active profile is tracked via a marker file in `~/.config/synx/active_profile`.
 - To see *what* the active profile is currently overriding, you can run `synx --list`. Profile-specific overrides will be clearly annotated.
+
+### Hooks
+
+You can run specific scripts when applying a profile using [Hooks](Hooks.md). Create `pre-profile` and/or `post-profile` executable scripts in your `~/.config/synx/hooks` directory. The target profile name is passed as the first argument (`$1`), allowing you to conditionally run commands like enabling/disabling Hyprland plugins based on the profile.

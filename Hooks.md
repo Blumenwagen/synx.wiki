@@ -12,12 +12,14 @@ mkdir -p ~/.config/synx/hooks
 
 ## Available Hooks
 
-| Hook file | Runs when |
-|-----------|-----------|
-| `pre-sync` | Before dotfiles are copied to the repo |
-| `post-sync` | After sync + git push completes |
-| `pre-restore` | Before restoring from remote |
-| `post-restore` | After restore completes |
+| Hook file | Runs when | Description |
+|-----------|-----------|-------------|
+| `pre-sync` | Before starting the sync step (backing up system to `synx` dir). | Useful to clear caches, dump package lists, or generate dynamic configs before backup. |
+| `post-sync` | After the sync finishes successfully. | Useful to commit changes to git, or push to a remote repository automatically. |
+| `pre-restore` | Before restoring files from `synx` back to the system. | Pre-flight checks or backing up current system state just in case. |
+| `post-restore` | After restore finishes. | Reloading specific UI elements, restarting systemd services, or triggering specific scripts. |
+| `pre-profile` | Before applying a profile (before syncing the old state). Receives the target profile name as `$1`. | Checking requirements for the specific profile, or taking backups. |
+| `post-profile` | After applying a profile. Receives the target profile name as `$1`. | Applying profile-specific themes, enabling/disabling Hyprland plugins, etc. |
 
 ## Behavior
 
